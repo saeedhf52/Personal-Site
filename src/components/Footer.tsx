@@ -1,0 +1,1 @@
+import { profile } from "../data/content"; export default function Footer(){return <footer className="border-t border-white/10 px-5 py-12 text-center text-sm text-slate-400"><p>{profile.name} · {profile.role}</p><p className="mt-2">{profile.email} · {profile.location}</p></footer>}

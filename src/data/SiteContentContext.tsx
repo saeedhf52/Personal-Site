@@ -1,0 +1,4 @@
+import { createContext, useContext, type ReactNode } from "react";
+export type SiteContent={profile:{name:string;role:string;location:string;email:string;phone:string}; hero:{eyebrow:string;title:string;description:string}; sections:Record<string,string>};
+const content:SiteContent={profile:{name:"سعید حمیدیان فر",role:"مهندس ارشد نرم‌افزار و متخصص داده",location:"مشهد، خراسان رضوی",email:"saeedhf52@gmail.com",phone:"۰۹۱۵۵۶۲۱۹۴۴"},hero:{eyebrow:"آنلاین و آماده همکاری",title:"ایده‌های شما، با تجربه‌ای فراتر از دو دهه به محصول بدل می‌شود.",description:"توسعه نرم‌افزار، معماری داده، هوش تجاری و منتورینگ برنامه‌نویسی."},sections:{}};
+const Context=createContext(content); export function SiteContentProvider({children}:{children:ReactNode}){return <Context.Provider value={content}>{children}</Context.Provider>} export function useSiteContent(){return useContext(Context)}
