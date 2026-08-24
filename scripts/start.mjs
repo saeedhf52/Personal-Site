@@ -1,0 +1,5 @@
+import { createReadStream, existsSync, readFileSync, statSync } from "node:fs";
+import { createServer } from "node:http";
+import { extname, join, normalize, resolve } from "node:path";
+const dist=resolve("dist"); const port=Number(process.env.PORT||4173); const types={".html":"text/html; charset=utf-8",".js":"text/javascript; charset=utf-8",".css":"text/css; charset=utf-8",".json":"application/json; charset=utf-8",".svg":"image/svg+xml"};
+createServer((request,response)=>{const pathname=new URL(request.url||"/",`http://localhost:${port}`).pathname; const safe=normalize(pathname).replace(/^[/\\]+/,""); const candidate=resolve(join(dist,safe)); const file=candidate.startsWith(dist)&&existsSync(candidate)&&statSync(candidate).isFile()?candidate:join(dist,"index.html"); if(!existsSync(file)){response.writeHead(404); response.end("Not found"); return;} response.writeHead(200,{"Content-Type":types[extname(file)]||"application/octet-stream"}); createReadStream(file).pipe(response);}).listen(port,"0.0.0.0",()=>console.log(`Serving dist on http://localhost:${port}`));
